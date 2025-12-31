@@ -1,0 +1,9 @@
+file(GLOB test_src test_*.cpp)
+
+add_executable(all_test main.cpp ${test_src})
+
+target_link_libraries(all_test ${CONAN_LIBS_CATCH2})
+
+target_include_directories(all_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_SOURCE_DIR})
+
+add_test(NAME all_test COMMAND all_test -r junit)
